@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project 1 - استعراض احترافي</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Arial', sans-serif;
+    direction: rtl;
+    background: #f0f2f5;
+    color: #000000;
+  }
+
+  /* الهيدر */
+  header {
+    width: 100%;
+    background: #fff;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(175, 69, 69, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #4b87c7;
+    text-decoration: none;
+  }
+
+  .logo img {
+    height: 40px;
+    margin-left: 10px;
+  }
+
+  nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  nav a:hover {
+    color: #007BFF;
+  }
+
+  /* محتوى الصفحة */
+  .container {
+    max-width: 1000px;
+    margin: 30px auto 50px auto;
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(29, 151, 125, 0.1);
+  }
+
+  .project-image {
+    width: 100%;
+    height: 600px;
+    overflow: hidden;
+    position: relative;
+    cursor: zoom-in;
+  }
+
+  .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    transform-origin: center center;
+  }
+
+  .project-image.zoomed img {
+    transform: scale(2);
+    cursor: move;
+  }
+
+  .project-content {
+    padding: 30px 40px;
+  }
+
+  .project-content h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #ff9f00;
+  }
+
+  .project-content p.description {
+    font-size: 18px;
+    margin-bottom: 25px;
+    text-align: justify;
+  }
+
+  .project-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 30px;
+  }
+
+  .info-item {
+    flex: 1 1 45%;
+    background: #f9f9f9;
+    padding: 15px 20px;
+    margin: 10px 0;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(165, 22, 22, 0);
+  }
+
+  .info-item h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #ff9f00;
+  }
+
+  .info-item p { font-size: 16px; }
+
+  .back-btn {
+    display: inline-block;
+    margin: 10px 5px;
+    padding: 12px 25px;
+    background: #ff9f00;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+  }
+
+  .back-btn:hover { background: #0056b3; }
+
+  @media(max-width:768px){
+    .project-info { flex-direction: column; }
+    .info-item { flex: 1 1 100%; }
+    .project-content h1 { font-size: 28px; }
+    header { flex-direction: column; align-items: flex-start; }
+    nav a { margin-left: 0; margin-top: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- الهيدر -->
+<header>
+  <h1>DEZN</h1>
+  <img src="سسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسس.png" alt="Logo" class="logo">
+</header>
+
+<style>
+  header {
+    background-color: #1E1E2F;
+    color: #fff;
+    display: flex;
+    justify-content: flex-start; /* يضع المحتوى على جهة البداية */
+    align-items: center; /* محاذاة عمودية وسط */
+    padding: 20px 50px;
+    gap: 15px; /* مسافة بين العنوان والشعار */
+    flex-wrap: wrap;
+  }
+
+  header h1 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #F5A623;
+    margin: 0; /* إزالة الهامش السفلي */
+  }
+
+  .logo {
+    width: 50px; /* يمكن تعديل الحجم حسب الرغبة */
+    height: auto;
+  }
+</style>
+
+<div class="container">
+  <!-- صورة المشروع -->
+  <div class="project-image" id="zoom-container">
+    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&h=700&q=80" alt="Project 1">
+  </div>
+
+  <!-- محتوى المشروع -->
+  <div class="project-content">
+    <h1>Project</h1>
+    <p class="description">
+      هذا المشروع يمثل مثالاً رائعاً على التصميم الإبداعي. يتضمن استخدام تقنيات حديثة في تصميم واجهة المستخدم وتجربة المستخدم مع دمج الألوان والخطوط بشكل جذاب.
+    </p>
+
+    <div class="project-info">
+      <div class="info-item">
+        <h3>نوع المشروع</h3>
+        <p>تصميم إبداعي</p>
+      </div>
+      <div class="info-item">
+        <h3>الأدوات المستخدمة</h3>
+        <p>Adobe Photoshop, Figma, Illustrator</p>
+      </div>
+      <div class="info-item">
+        <h3>تاريخ المشروع</h3>
+        <p>فبراير 2026</p>
+      </div>
+      <div class="info-item">
+        <h3>الفئة المستهدفة</h3>
+        <p>شركات التقنية والمصممين المستقلين</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;">
+      <a href="DEZN1.html" class="back-btn">عودة إلى المشاريع</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const zoomContainer = document.getElementById('zoom-container');
+  const img = zoomContainer.querySelector('img');
+
+  zoomContainer.addEventListener('click', () => {
+    zoomContainer.classList.toggle('zoomed');
+  });
+
+  zoomContainer.addEventListener('mousemove', e => {
+    if(zoomContainer.classList.contains('zoomed')) {
+      const rect = zoomContainer.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      img.style.transformOrigin = `${x}% ${y}%`;
+    }
+  });
+</script>
+
+</body>
+</html>

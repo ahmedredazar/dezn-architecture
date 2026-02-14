@@ -1,0 +1,110 @@
+/* ===== Reset بسيط علشان يظبط المسافات ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== شكل الصفحة العام ===== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f5f7;
+}
+
+/* ===== سكشن الفيديو في النص ===== */
+.center-video {
+    height: 100vh;              /* ياخد ارتفاع الشاشة */
+    display: flex;
+    justify-content: center;    /* توسيط أفقي */
+    align-items: center;        /* توسيط رأسي */
+    background: #f5f5f7;
+    
+}
+
+
+/* ===== المحتوى الداخلي ===== */
+.video-content {
+    width: 90%;                 /* بدل 70% */
+    max-width: 1400px;          /* يسمح يكبر */
+}
+
+/* العنوان */
+.video-content h2 {
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.video-content p {
+    margin-top: 10px;
+    color: #666;
+}
+
+
+/* الفيديو نفسه */
+.video-content video {
+    width: 100%;
+    height: auto;               /* مهم علشان يفضل متوسّط */
+    border-radius: 16px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+}
+
+
+/* الوصف */
+.video-content p {
+    margin-top: 15px;
+    color: #666;
+    font-size: 40x;
+    line-height: 1.6;
+}
+/* ===== IMAGE SHOWCASE ===== */
+
+.image-showcase {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    background: #f5f5f7;
+}
+
+/* إطار الصورة */
+.image-container {
+    width: 80%;
+    max-width: 1400px;
+    overflow: hidden;                 /* يخفي الزوم الزائد */
+    border-radius: 18px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+    cursor: zoom-in;
+}
+
+/* الصورة نفسها */
+.image-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+
+    transition: transform 0.6s ease;  /* نعومة الزوم */
+}
+
+/* الزوم عند الـ Hover */
+.image-container:hover img {
+    transform: scale(1.18);           /* مقدار الزوم */
+}
+.center-video {
+  width: 100%;           /* ياخد كامل عرض الصفحة */
+  padding: 0;            /* إزالة أي padding */
+  margin: 0 auto;        /* تمركز المحتوى */
+  background-color: #f9f9f9; /* لون الخلفية مطابق لباقي الصفحة */
+}
+
+.center-video .video-content {
+  max-width: 1200px;     /* أقصى عرض للفيديو إذا الصفحة كبيرة */
+  margin: 0 auto;        /* تمركز في المنتصف */
+  padding: 0 15px;       /* مسافة صغيرة على الجانبين للأجهزة الصغيرة */
+}
+
+.center-video video {
+  width: 100%;           /* الفيديو ياخد كامل عرض container */
+  height: auto;
+  display: block;
+  border-radius: 12px;   /* اختياري: يعطي الفيديو حواف مدورة */
+}

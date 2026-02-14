@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استعراض صفحات ناعم</title>
+
+<style>
+body{
+  margin:0;
+  background:#111;
+  overflow:hidden;
+  font-family:Arial;
+  direction: rtl;
+}
+
+.book-container{
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  position:relative;
+  background:#000;
+}
+
+.book{
+  display:flex;
+  height:100%;
+  width:100%;
+  transition: transform 0.8s cubic-bezier(.77,0,.18,1);
+}
+
+.page{
+  min-width:100vw;
+  height:100vh;
+  display:flex;              
+  justify-content:center;    
+  align-items:center;        
+  background:#000;
+  overflow:hidden;
+}
+
+.page img{
+  max-width:90%;             
+  max-height:90%;            
+  object-fit:contain;        
+  display:block;
+  border-radius:10px;        
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.controls{
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  background:#007BFF;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+  margin:0 5px;
+}
+button:hover{
+  background:#0056b3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="book-container" id="bookContainer">
+  <div class="book" id="book">
+    <!-- الصفحات -->
+    <div class="page"><img src="4K (1) copy.jpg" alt="مشروع 1"></div>
+    <div class="page"><img src="4K (1) copy.jpg" alt="مشروع 2"></div>
+    <div class="page"><img src="4K (1) copy.jpg" alt="مشروع 3"></div>
+    <div class="page"><img src="image4.jpg" alt="مشروع 4"></div>
+  </div>
+
+ <div class="controls">
+  <button onclick="prevPage()">السابق</button>
+  <button onclick="nextPage()">التالي</button>
+  <button onclick="toggleFullscreen()">ملء الشاشة</button>
+  <!-- زر الخروج -->
+  <button onclick="goBack()" style="background:#FF3B3B;">خروج</button>
+</div>
+
+<script>
+function goBack(){
+  // ضع الرابط الذي تريد الانتقال إليه عند الضغط على زر الخروج
+  window.location.href = "DEZN1.html"; // غيّر "index.html" للرابط المطلوب
+}
+</script>
+
+
+<script>
+let currentPage = 0;
+const book = document.getElementById("book");
+const totalPages = document.querySelectorAll(".page").length;
+const container = document.getElementById("bookContainer");
+
+function updateBook(){
+  book.style.transform = `translateX(-${currentPage * 100}vw)`;
+}
+
+function nextPage(){
+  if(currentPage < totalPages - 1){
+    currentPage++;
+    updateBook();
+  }
+}
+
+function prevPage(){
+  if(currentPage > 0){
+    currentPage--;
+    updateBook();
+  }
+}
+
+// 🔥 Fullscreen Toggle
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    container.requestFullscreen().catch(err => {
+      alert(`حدث خطأ: ${err.message}`);
+    });
+  } else {
+    document.exitFullscreen();
+  }
+}
+</script>
+
+</body>
+</html>

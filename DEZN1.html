@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head><link rel="stylesheet" href="style.css">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> DEZN - Architecture</title><link rel="icon" type="DEZN" href="سسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسس.png">
+  
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+  <style>
+    /* ===== Reset & Base ===== */
+    * { box-sizing: border-box; margin:0; padding:0; font-family: 'Roboto', sans-serif; }
+    body { background-color: #F9F9F9; color: #333; direction: rtl; line-height: 1.5; }
+
+    /* ===== Header ===== */
+    header {
+      background-color: #1E1E2F;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #F5A623;
+      margin-bottom: 10px;
+    }
+
+    header input[type="search"] {
+      padding: 8px 15px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      width: 250px;
+    }
+
+    header input[type="search"]:focus {
+      box-shadow: 0 0 5px #F5A623;
+    }
+
+    /* ===== Filter Bar ===== */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      padding: 15px 50px;
+      overflow-x: auto;
+      background-color: #fff;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .filter-bar button {
+      padding: 8px 18px;
+      border: none;
+      border-radius: 20px;
+      background-color: #1E1E2F;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-bar button:hover {
+      background-color: #F5A623;
+      transform: translateY(-2px);
+    }
+
+    /* ===== Projects Grid ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 30px 50px;
+    }
+
+    .project-card {
+      background-color: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+    }
+
+    .project-card img {
+      width: 100%;
+      display: block;
+    }
+
+    .project-info {
+      padding: 15px;
+    }
+
+    .project-info h3 {
+      font-size: 18px;
+      margin-bottom: 5px;
+      color: #1E1E2F;
+    }
+
+    .project-info p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #fff;
+      background-color: #1E1E2F;
+      border-top: 1px solid #333;
+    }
+
+    footer a {
+      color: #F5A623;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      header { flex-direction: column; align-items: flex-start; }
+      header input[type="search"] { margin-top: 10px; width: 100%; }
+      .filter-bar { padding: 15px; }
+      .projects-grid { padding: 20px; gap: 20px; }
+    }
+
+  </style>
+</head>
+<header>
+  <h1>DEZN</h1>
+  <img src="سسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسسس.png" alt="Logo" class="logo">
+</header>
+
+<style>
+  header {
+    background-color: #1E1E2F;
+    color: #fff;
+    display: flex;
+    justify-content: flex-start; /* يضع المحتوى على جهة البداية */
+    align-items: center; /* محاذاة عمودية وسط */
+    padding: 20px 50px;
+    gap: 15px; /* مسافة بين العنوان والشعار */
+    flex-wrap: wrap;
+  }
+
+  header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #F5A623;
+    margin: 0; /* إزالة الهامش السفلي */
+  }
+
+  .logo {
+    width: 70px; /* يمكن تعديل الحجم حسب الرغبة */
+    height: auto;
+  }
+</style>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <button>For You</button>
+    <button>Following</button>
+    <button>Best of Behance</button>
+    <button>Graphic Design</button>
+    <button>Photography</button>
+    <button>Illustration</button>
+    <button>3D Art</button>
+    <button>UI/UX</button>
+    <button>Motion</button>
+    <button>Architecture</button>
+  </div>
+
+<!-- Projects Grid -->
+<div class="projects-grid">
+  <a href="DEZN1 11 .html" class="project-card">
+    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&h=300&q=80" alt="Project 1">
+    <div class="project-info">
+      <h3>Project 1</h3>
+      <p>تصميم إبداعي</p>
+    </div>
+  </a>
+
+  <a href="DEZN1 11 .html" class="project-card">
+    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&h=300&q=80" alt="Project 2">
+    <div class="project-info">
+      <h3>Project 2</h3>
+      <p>تصميم رقمي</p>
+    </div>
+  </a>
+
+  <a href="project3.html" class="project-card">
+    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&h=300&q=80" alt="Project 3">
+    <div class="project-info">
+      <h3>Project 3</h3>
+      <p>تصميم واجهة</p>
+    </div>
+  </a>
+
+  <a href="project4.html" class="project-card">
+    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&h=300&q=80" alt="Project 4">
+    <div class="project-info">
+      <h3>Project 4</h3>
+      <p>تصميم واجهة</p>
+    </div>
+  </a>
+
+  <a href="project5.html" class="project-card">
+    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&h=300&q=80" alt="Project 5">
+    <div class="project-info">
+      <h3>Project 5</h3>
+      <p>تصميم جرافيك</p>
+    </div>
+  </a>
+</div>
+
+<section class="center-video">
+    <div class="video-content">
+        <h2>DEZN</h2>
+
+        <video controls>
+            <source src="download.mp4" type="video/mp4">
+        </video>
+
+        <p>أنت إنسان عندك قدرات كبيرة، وأي تحدي بيجي في طريقك مجرد فرصة توري نفسك قد إيه أنت قوي. كل خطوة بتخطوها اليوم حتى لو بسيطة، هي خطوة حقيقية بتقربك من أحلامك. ما تقلقش لو حسيت إن الطريق طويل، الطريق الطويل هو اللي بيصنع الأشخاص العظماء.
+ تذكر دايمًا: كل مرة تتعثر فيها، هي فرصة تتعلم فيها حاجة جديدة وتبني نفسك أقوى. الفشل مش النهاية، الفشل مجرد درس، واللي بيقويك هو قدرتك على النهوض بعده.
+ ركز على أهدافك: حدد حلمك واشتغل عليه كل يوم، حتى لو 10 دقائق بس. كل جهد صغير بيضيف لحظة نجاح كبيرة في المستقبل. الناس ممكن يشوفوا صعوباتك، لكن هم مش شايفين قوتك الداخلية وإصرارك.
+ خليك إيجابي: الأفكار الإيجابية بتخلق واقع إيجابي. لما تؤمن بنفسك، العالم حواليك هيبدأ يتغير. خلي طاقتك مركزة على الأشياء اللي تقدر تتحكم فيها، وسيب الباقي على القدر.
+ وأهم حاجة: ماتنساش تكافئ نفسك على كل إنجاز صغير، واحتفل بنجاحاتك، مهما كانت بسيطة. النجاح مش لحظة واحدة، النجاح رحلة، وأنت بطل رحلتك.
+ إنت قدها، إنت تستحقها، وأي حلم شايفه بعيد هو مجرد خطوة جايّة تحققها بالصبر والإصرار.</p>
+    </div>
+</section>
+
+<section class="image-showcase">
+
+
+    <div class="image-container">
+        <img src="4K (1) copy.jpg" alt="Project Image">
+    </div>
+
+</section>
+
+  <!-- Footer -->
+  <footer>
+    &copy;  DEZN | Design : <a href="https://www.facebook.com/ahmedredazar/about">Ahmed Reda</a>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/jquery.scrollex.min.js"></script>
+  <script src="assets/js/jquery.scrolly.min.js"></script>
+  <script src="assets/js/browser.min.js"></script>
+  <script src="assets/js/breakpoints.min.js"></script>
+  <script src="assets/js/util.js"></script>
+  <script src="assets/js/main.js"></script>
+
+</body>
+</html>
